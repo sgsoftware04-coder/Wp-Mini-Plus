@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Ləğv et</string>
+    <string name="common_save">Yadda saxla</string>
+    <string name="common_done">Hazır</string>
+    <string name="common_close">Bağla</string>
+    <string name="nav_chats">Söhbətlər</string>
+    <string name="nav_groups">Qruplar</string>
+    <string name="nav_updates">Yeniliklər</string>
+    <string name="nav_channels">Kanallar</string>
+    <string name="nav_communities">İcmalar</string>
+    <string name="nav_calls">Zənglər</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="home_search_placeholder">Söhbət və ya kontakt axtar…</string>
+    <string name="chat_input_placeholder">Mesaj</string>
+    <string name="language_dialog_title">Tətbiq Dili</string>
+    <string name="language_system">Sistem dilini izlə</string>
+    <string name="settings_section_appearance">GÖRÜNÜŞ VƏ STİL</string>
+    <string name="settings_theme_title">Tətbiq Teması</string>
+    <string name="settings_language_title">Tətbiq Dili</string>
+</resources>

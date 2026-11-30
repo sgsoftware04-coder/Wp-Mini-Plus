@@ -1,0 +1,218 @@
+name: Release WP Mini Plus APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.4.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wp-mini-plus-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, Sign & Publish WP Mini Plus
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Derive release metadata
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          CLEAN_VER="${TAG#v}"
+          BASE_VER="${CLEAN_VER%%-*}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${BASE_VER}"
+          MAJOR="${MAJOR:-0}"
+          MINOR="${MINOR:-3}"
+          PATCH="${PATCH:-11}"
+          BASE_CODE=$(( (MAJOR * 10000 + MINOR * 100 + PATCH) * 100 ))
+          if [[ "$CLEAN_VER" == *"-"* ]]; then
+            PRE_DIGITS=$(echo "${CLEAN_VER#*-}" | grep -oE '[0-9]+' | tail -n 1 || echo "1")
+            PRE_NUM=$((10#${PRE_DIGITS:-1}))
+            [ "$PRE_NUM" -ge 99 ] && PRE_NUM=98
+            [ "$PRE_NUM" -lt 1 ] && PRE_NUM=1
+          else
+            PRE_NUM=99
+          fi
+          VER_CODE=$((BASE_CODE + PRE_NUM))
+          if [ "${{ github.event.inputs.prerelease }}" = "true" ] || [[ "$TAG" == *"-"* ]]; then
+            IS_PRE="true"
+          else
+            IS_PRE="false"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${CLEAN_VER}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VER_CODE}" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Rust multi-ABI targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
+
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rustbridge
+          prefix-key: wp-mini-plus-release-rust-v1
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android NDK, Platform & Build Tools
+        run: sdkmanager "ndk;27.0.12077973" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build multi-ABI libwhatsbridge_rs.so
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.0.12077973
+          WUPP_RUST_ABIS: "arm64-v8a armeabi-v7a x86_64"
+        run: bash rustbridge/build-android.sh
+
+      - name: Verify JNI symbol exports across built ABIs
+        run: |
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            SO_FILE="app/src/main/jniLibs/$ABI/libwhatsbridge_rs.so"
+            test -f "$SO_FILE"
+            nm -D --defined-only "$SO_FILE" | grep -q "Java_com_wa_bridge_whatsbridge_Whatsbridge_nativeInitClient"
+          done
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.6.1"
+
+      - name: Run Unit & Robolectric Tests
+        run: gradle :app:testDebugUnitTest --stacktrace
+
+      - name: Prepare Permanent Signing Keystore
+        id: keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "${{ github.workspace }}/release-signing.jks"
+            echo "keystore_file=${{ github.workspace }}/release-signing.jks" >> "$GITHUB_OUTPUT"
+            echo "alias=${ANDROID_KEY_ALIAS:-upload}" >> "$GITHUB_OUTPUT"
+            echo "has_secret=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 secret is not configured; using ephemeral signing key for this workflow run."
+            keytool -genkeypair -v -keystore "${{ github.workspace }}/release-signing.jks" \
+              -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass wpminiplus-ci -keypass wpminiplus-ci \
+              -dname "CN=WP Mini Plus,OU=CEZALI 1GENC,O=CEZALI GENC SG,C=TR"
+            echo "keystore_file=${{ github.workspace }}/release-signing.jks" >> "$GITHUB_OUTPUT"
+            echo "alias=upload" >> "$GITHUB_OUTPUT"
+            echo "has_secret=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Debug & Release APKs
+        env:
+          KEYSTORE_PATH: ${{ steps.keystore.outputs.keystore_file }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEYSTORE_PASSWORD || 'wpminiplus-ci' }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD != '' && secrets.ANDROID_KEY_PASSWORD || 'wpminiplus-ci' }}
+        run: |
+          gradle assembleDebug assembleRelease --stacktrace
+
+      - name: Sign Release APK, Verify Signature & Compute SHA256SUMS.txt
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p dist
+          APKSIGNER="${ANDROID_SDK_ROOT}/build-tools/36.0.0/apksigner"
+          ZIPALIGN="${ANDROID_SDK_ROOT}/build-tools/36.0.0/zipalign"
+          TAG="${{ steps.meta.outputs.tag }}"
+          KS_FILE="${{ steps.keystore.outputs.keystore_file }}"
+          ALIAS="${{ steps.keystore.outputs.alias }}"
+
+          if [ "${{ steps.keystore.outputs.has_secret }}" = "true" ]; then
+            KS_PASS="env:ANDROID_KEYSTORE_PASSWORD"
+            K_PASS="env:ANDROID_KEY_PASSWORD"
+          else
+            KS_PASS="pass:wpminiplus-ci"
+            K_PASS="pass:wpminiplus-ci"
+          fi
+
+          REL_SRC=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          OUT_REL="dist/WP-Mini-Plus-${TAG}-universal-release.apk"
+          "$ZIPALIGN" -p -f 4 "$REL_SRC" "dist/aligned.apk"
+          "$APKSIGNER" sign \
+            --ks "$KS_FILE" \
+            --ks-pass "$KS_PASS" \
+            --ks-key-alias "$ALIAS" \
+            --key-pass "$K_PASS" \
+            --out "$OUT_REL" "dist/aligned.apk"
+          rm -f "dist/aligned.apk" "$KS_FILE"
+
+          "$APKSIGNER" verify --print-certs "$OUT_REL"
+
+          DBG_SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          cp "$DBG_SRC" "dist/WP-Mini-Plus-${TAG}-debug.apk"
+
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Extract Release Notes from CHANGELOG.md
+        id: notes
+        run: |
+          python3 - "${{ steps.meta.outputs.version_name }}" <<'PY'
+          import os, re, sys
+          ver = sys.argv[1]
+          if not os.path.exists("CHANGELOG.md"):
+              sys.exit(0)
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          pattern = rf"(?ms)^## \[{re.escape(ver)}\][^\n]*\n(.*?)(?=^## \[|\Z)"
+          m = re.search(pattern, text)
+          if m:
+              body = m.group(1).strip()
+              if body:
+                  repo = os.environ.get("GITHUB_REPOSITORY", "sgsoftware04-coder/Wp-Mini-Plus")
+                  body += f"\n\n**Full Changelog**: https://github.com/{repo}/releases/tag/v{ver}"
+                  open("release_notes.md", "w", encoding="utf-8").write(body + "\n")
+          PY
+          if [ -s release_notes.md ]; then
+            echo "has_notes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_notes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "WP Mini Plus ${{ steps.meta.outputs.tag }}"
+          body_path: ${{ steps.notes.outputs.has_notes == 'true' && 'release_notes.md' || '' }}
+          generate_release_notes: ${{ steps.notes.outputs.has_notes != 'true' }}
+          prerelease: ${{ steps.meta.outputs.is_prerelease == 'true' }}
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS.txt

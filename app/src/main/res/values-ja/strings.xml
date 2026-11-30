@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_save">保存</string>
+    <string name="common_done">完了</string>
+    <string name="common_close">閉じる</string>
+    <string name="nav_chats">トーク</string>
+    <string name="nav_groups">グループ</string>
+    <string name="nav_updates">最新情報</string>
+    <string name="nav_channels">チャンネル</string>
+    <string name="nav_communities">コミュニティ</string>
+    <string name="nav_calls">通話</string>
+    <string name="nav_settings">設定</string>
+    <string name="home_search_placeholder">トークまたは連絡先を検索…</string>
+    <string name="chat_input_placeholder">メッセージ</string>
+    <string name="language_dialog_title">アプリの言語</string>
+    <string name="language_system">システム言語に従う</string>
+    <string name="settings_section_appearance">外観</string>
+    <string name="settings_theme_title">アプリテーマ</string>
+    <string name="settings_language_title">アプリの言語</string>
+</resources>

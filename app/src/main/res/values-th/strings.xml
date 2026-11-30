@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">ยกเลิก</string>
+    <string name="common_save">บันทึก</string>
+    <string name="common_done">เสร็จสิ้น</string>
+    <string name="common_close">ปิด</string>
+    <string name="nav_chats">แชท</string>
+    <string name="nav_groups">กลุ่ม</string>
+    <string name="nav_updates">อัปเดต</string>
+    <string name="nav_channels">ช่อง</string>
+    <string name="nav_communities">ชุมชน</string>
+    <string name="nav_calls">การโทร</string>
+    <string name="nav_settings">การตั้งค่า</string>
+    <string name="home_search_placeholder">ค้นหาแชทหรือรายชื่อ…</string>
+    <string name="chat_input_placeholder">ข้อความ</string>
+    <string name="language_dialog_title">ภาษาของแอป</string>
+    <string name="language_system">ใช้ภาษาของระบบ</string>
+    <string name="settings_section_appearance">รูปลักษณ์</string>
+    <string name="settings_theme_title">ธีมแอป</string>
+    <string name="settings_language_title">ภาษาของแอป</string>
+</resources>

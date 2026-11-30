@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Ακύρωση</string>
+    <string name="common_save">Αποθήκευση</string>
+    <string name="common_done">Τέλος</string>
+    <string name="common_close">Κλείσιμο</string>
+    <string name="nav_chats">Συνομιλίες</string>
+    <string name="nav_groups">Ομάδες</string>
+    <string name="nav_updates">Ενημερώσεις</string>
+    <string name="nav_channels">Κανάλια</string>
+    <string name="nav_communities">Κοινότητες</string>
+    <string name="nav_calls">Κλήσεις</string>
+    <string name="nav_settings">Ρυθμίσεις</string>
+    <string name="home_search_placeholder">Αναζήτηση συνομιλιών ή επαφών…</string>
+    <string name="chat_input_placeholder">Μήνυμα</string>
+    <string name="language_dialog_title">Γλώσσα εφαρμογής</string>
+    <string name="language_system">Γλώσσα συστήματος</string>
+    <string name="settings_section_appearance">ΕΜΦΑΝΙΣΗ</string>
+    <string name="settings_theme_title">Θέμα εφαρμογής</string>
+    <string name="settings_language_title">Γλώσσα εφαρμογής</string>
+</resources>

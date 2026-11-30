@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Annuleren</string>
+    <string name="common_save">Opslaan</string>
+    <string name="common_done">Gereed</string>
+    <string name="common_close">Sluiten</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_groups">Groepen</string>
+    <string name="nav_updates">Updates</string>
+    <string name="nav_channels">Kanalen</string>
+    <string name="nav_communities">Community\'s</string>
+    <string name="nav_calls">Oproepen</string>
+    <string name="nav_settings">Instellingen</string>
+    <string name="home_search_placeholder">Zoek chats of contacten…</string>
+    <string name="chat_input_placeholder">Bericht</string>
+    <string name="language_dialog_title">App-taal</string>
+    <string name="language_system">Systeemtaal volgen</string>
+    <string name="settings_section_appearance">WEERGAVE</string>
+    <string name="settings_theme_title">App-thema</string>
+    <string name="settings_language_title">App-taal</string>
+</resources>

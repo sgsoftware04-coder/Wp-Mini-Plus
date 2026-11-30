@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Скасувати</string>
+    <string name="common_save">Зберегти</string>
+    <string name="common_done">Готово</string>
+    <string name="common_close">Закрити</string>
+    <string name="nav_chats">Чати</string>
+    <string name="nav_groups">Групи</string>
+    <string name="nav_updates">Оновлення</string>
+    <string name="nav_channels">Канали</string>
+    <string name="nav_communities">Спільноти</string>
+    <string name="nav_calls">Дзвінки</string>
+    <string name="nav_settings">Налаштування</string>
+    <string name="home_search_placeholder">Пошук чатів або контактів…</string>
+    <string name="chat_input_placeholder">Повідомлення</string>
+    <string name="language_dialog_title">Мова застосунку</string>
+    <string name="language_system">Мова системи</string>
+    <string name="settings_section_appearance">ВИГЛЯД</string>
+    <string name="settings_theme_title">Тема застосунку</string>
+    <string name="settings_language_title">Мова застосунку</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Wp Mini Plus",
+  "description": "Wp Mini Plus — SERHAT GÜNER Edition (SG-SOFTWARE) Çoklu Cihaz Mesajlaşma İstemcisi",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

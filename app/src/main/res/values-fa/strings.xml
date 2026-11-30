@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">لغو</string>
+    <string name="common_save">ذخیره</string>
+    <string name="common_done">انجام شد</string>
+    <string name="common_close">بستن</string>
+    <string name="nav_chats">گفتگوها</string>
+    <string name="nav_groups">گروه‌ها</string>
+    <string name="nav_updates">به‌روزرسانی‌ها</string>
+    <string name="nav_channels">کانال‌ها</string>
+    <string name="nav_communities">انجمن‌ها</string>
+    <string name="nav_calls">تماس‌ها</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="home_search_placeholder">جستجوی گفتگو یا مخاطب…</string>
+    <string name="chat_input_placeholder">پیام</string>
+    <string name="language_dialog_title">زبان برنامه</string>
+    <string name="language_system">پیروی از زبان سیستم</string>
+    <string name="settings_section_appearance">ظاهر و سبک</string>
+    <string name="settings_theme_title">پوسته برنامه</string>
+    <string name="settings_language_title">زبان برنامه</string>
+</resources>

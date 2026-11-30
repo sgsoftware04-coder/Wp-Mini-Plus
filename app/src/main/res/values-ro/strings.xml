@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Anulează</string>
+    <string name="common_save">Salvează</string>
+    <string name="common_done">Gata</string>
+    <string name="common_close">Închide</string>
+    <string name="nav_chats">Conversații</string>
+    <string name="nav_groups">Grupuri</string>
+    <string name="nav_updates">Noutăți</string>
+    <string name="nav_channels">Canale</string>
+    <string name="nav_communities">Comunități</string>
+    <string name="nav_calls">Apeluri</string>
+    <string name="nav_settings">Setări</string>
+    <string name="home_search_placeholder">Caută conversații sau contacte…</string>
+    <string name="chat_input_placeholder">Mesaj</string>
+    <string name="language_dialog_title">Limba aplicației</string>
+    <string name="language_system">Urmează limba sistemului</string>
+    <string name="settings_section_appearance">ASPECT</string>
+    <string name="settings_theme_title">Tema aplicației</string>
+    <string name="settings_language_title">Limba aplicației</string>
+</resources>

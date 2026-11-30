@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_save">حفظ</string>
+    <string name="common_done">تم</string>
+    <string name="common_close">إغلاق</string>
+    <string name="nav_chats">الدردشات</string>
+    <string name="nav_groups">المجموعات</string>
+    <string name="nav_updates">المستجدات</string>
+    <string name="nav_channels">القنوات</string>
+    <string name="nav_communities">المجتمعات</string>
+    <string name="nav_calls">المكالمات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="home_search_placeholder">البحث في الدردشات أو جهات الاتصال…</string>
+    <string name="chat_input_placeholder">رسالة</string>
+    <string name="language_dialog_title">لغة التطبيق</string>
+    <string name="language_system">اتباع لغة النظام</string>
+    <string name="settings_section_appearance">المظهر والتصميم</string>
+    <string name="settings_theme_title">مظهر التطبيق</string>
+    <string name="settings_language_title">لغة التطبيق</string>
+</resources>

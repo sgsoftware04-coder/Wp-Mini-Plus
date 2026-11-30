@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">বাতিল</string>
+    <string name="common_save">সংরক্ষণ</string>
+    <string name="common_done">সম্পন্ন</string>
+    <string name="common_close">বন্ধ করুন</string>
+    <string name="nav_chats">চ্যাট</string>
+    <string name="nav_groups">গ্রুপ</string>
+    <string name="nav_updates">আপডেট</string>
+    <string name="nav_channels">চ্যানেল</string>
+    <string name="nav_communities">কমিউনিটি</string>
+    <string name="nav_calls">কল</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="home_search_placeholder">চ্যাট বা পরিচিতি খুঁজুন…</string>
+    <string name="chat_input_placeholder">বার্তা</string>
+    <string name="language_dialog_title">অ্যাপের ভাষা</string>
+    <string name="language_system">সিস্টেমের ভাষা অনুসরণ করুন</string>
+    <string name="settings_section_appearance">চেহারা ও ধরন</string>
+    <string name="settings_theme_title">অ্যাপ থিম</string>
+    <string name="settings_language_title">অ্যাপের ভাষা</string>
+</resources>

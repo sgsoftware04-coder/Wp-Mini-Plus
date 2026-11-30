@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_save">सहेजें</string>
+    <string name="common_done">पूर्ण</string>
+    <string name="common_close">बंद करें</string>
+    <string name="nav_chats">चैट</string>
+    <string name="nav_groups">ग्रुप</string>
+    <string name="nav_updates">अपडेट</string>
+    <string name="nav_channels">चैनल</string>
+    <string name="nav_communities">कम्युनिटी</string>
+    <string name="nav_calls">कॉल</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="home_search_placeholder">चैट या संपर्क खोजें…</string>
+    <string name="chat_input_placeholder">संदेश</string>
+    <string name="language_dialog_title">ऐप की भाषा</string>
+    <string name="language_system">सिस्टम भाषा का उपयोग करें</string>
+    <string name="settings_section_appearance">रूप और शैली</string>
+    <string name="settings_theme_title">ऐप थीम</string>
+    <string name="settings_language_title">ऐप की भाषा</string>
+</resources>

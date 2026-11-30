@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Бас тарту</string>
+    <string name="common_save">Сақтау</string>
+    <string name="common_done">Дайын</string>
+    <string name="common_close">Жабу</string>
+    <string name="nav_chats">Чаттар</string>
+    <string name="nav_groups">Топтар</string>
+    <string name="nav_updates">Жаңалықтар</string>
+    <string name="nav_channels">Арналар</string>
+    <string name="nav_communities">Қауымдастықтар</string>
+    <string name="nav_calls">Қоңыраулар</string>
+    <string name="nav_settings">Баптаулар</string>
+    <string name="home_search_placeholder">Чат немесе контакт іздеу…</string>
+    <string name="chat_input_placeholder">Хабарлама</string>
+    <string name="language_dialog_title">Қолданба тілі</string>
+    <string name="language_system">Жүйе тілін қолдану</string>
+    <string name="settings_section_appearance">СЫРТҚЫ ТҮРІ</string>
+    <string name="settings_theme_title">Қолданба тақырыбы</string>
+    <string name="settings_language_title">Қолданба тілі</string>
+</resources>

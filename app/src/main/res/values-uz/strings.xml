@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Bekor qilish</string>
+    <string name="common_save">Saqlash</string>
+    <string name="common_done">Tayyor</string>
+    <string name="common_close">Yopish</string>
+    <string name="nav_chats">Chatlar</string>
+    <string name="nav_groups">Guruhlar</string>
+    <string name="nav_updates">Yangilanishlar</string>
+    <string name="nav_channels">Kanallar</string>
+    <string name="nav_communities">Jamoalar</string>
+    <string name="nav_calls">Qoʻngʻiroqlar</string>
+    <string name="nav_settings">Sozlamalar</string>
+    <string name="home_search_placeholder">Chat yoki kontaktlarni qidirish…</string>
+    <string name="chat_input_placeholder">Xabar</string>
+    <string name="language_dialog_title">Ilova tili</string>
+    <string name="language_system">Tizim tiliga amal qilish</string>
+    <string name="settings_section_appearance">KOʻRINISH</string>
+    <string name="settings_theme_title">Ilova mavzusi</string>
+    <string name="settings_language_title">Ilova tili</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_save">Сохранить</string>
+    <string name="common_done">Готово</string>
+    <string name="common_close">Закрыть</string>
+    <string name="nav_chats">Чаты</string>
+    <string name="nav_groups">Группы</string>
+    <string name="nav_updates">Актуальное</string>
+    <string name="nav_channels">Каналы</string>
+    <string name="nav_communities">Сообщества</string>
+    <string name="nav_calls">Звонки</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="home_search_placeholder">Поиск чатов или контактов…</string>
+    <string name="chat_input_placeholder">Сообщение</string>
+    <string name="language_dialog_title">Язык приложения</string>
+    <string name="language_system">Язык системы</string>
+    <string name="settings_section_appearance">ВНЕШНИЙ ВИД</string>
+    <string name="settings_theme_title">Тема приложения</string>
+    <string name="settings_language_title">Язык приложения</string>
+</resources>

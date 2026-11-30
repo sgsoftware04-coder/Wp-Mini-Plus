@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Avbryt</string>
+    <string name="common_save">Spara</string>
+    <string name="common_done">Klar</string>
+    <string name="common_close">Stäng</string>
+    <string name="nav_chats">Chattar</string>
+    <string name="nav_groups">Grupper</string>
+    <string name="nav_updates">Uppdateringar</string>
+    <string name="nav_channels">Kanaler</string>
+    <string name="nav_communities">Grupper</string>
+    <string name="nav_calls">Samtal</string>
+    <string name="nav_settings">Inställningar</string>
+    <string name="home_search_placeholder">Sök chattar eller kontakter…</string>
+    <string name="chat_input_placeholder">Meddelande</string>
+    <string name="language_dialog_title">Appspråk</string>
+    <string name="language_system">Följ systemspråk</string>
+    <string name="settings_section_appearance">UTSEENDE</string>
+    <string name="settings_theme_title">Apptema</string>
+    <string name="settings_language_title">Appspråk</string>
+</resources>

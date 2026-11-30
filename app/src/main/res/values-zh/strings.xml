@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">取消</string>
+    <string name="common_save">保存</string>
+    <string name="common_done">完成</string>
+    <string name="common_close">关闭</string>
+    <string name="nav_chats">聊天</string>
+    <string name="nav_groups">群组</string>
+    <string name="nav_updates">动态</string>
+    <string name="nav_channels">频道</string>
+    <string name="nav_communities">社群</string>
+    <string name="nav_calls">通话</string>
+    <string name="nav_settings">设置</string>
+    <string name="home_search_placeholder">搜索聊天或联系人…</string>
+    <string name="chat_input_placeholder">消息</string>
+    <string name="language_dialog_title">应用语言</string>
+    <string name="language_system">跟随系统语言</string>
+    <string name="settings_section_appearance">外观与样式</string>
+    <string name="settings_theme_title">应用主题</string>
+    <string name="settings_language_title">应用语言</string>
+</resources>

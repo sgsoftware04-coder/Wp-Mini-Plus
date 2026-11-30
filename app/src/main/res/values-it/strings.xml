@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Annulla</string>
+    <string name="common_save">Salva</string>
+    <string name="common_done">Fine</string>
+    <string name="common_close">Chiudi</string>
+    <string name="nav_chats">Chat</string>
+    <string name="nav_groups">Gruppi</string>
+    <string name="nav_updates">Aggiornamenti</string>
+    <string name="nav_channels">Canali</string>
+    <string name="nav_communities">Community</string>
+    <string name="nav_calls">Chiamate</string>
+    <string name="nav_settings">Impostazioni</string>
+    <string name="home_search_placeholder">Cerca chat o contatti…</string>
+    <string name="chat_input_placeholder">Messaggio</string>
+    <string name="language_dialog_title">Lingua dell\'app</string>
+    <string name="language_system">Segui lingua di sistema</string>
+    <string name="settings_section_appearance">ASPETTO</string>
+    <string name="settings_theme_title">Tema dell\'app</string>
+    <string name="settings_language_title">Lingua dell\'app</string>
+</resources>
